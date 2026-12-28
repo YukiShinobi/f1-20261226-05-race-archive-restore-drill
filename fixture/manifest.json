@@ -1,0 +1,26 @@
+{
+  "version": 1,
+  "files": [
+    {
+      "path": "a-lap-1.csv",
+      "car": "A",
+      "lap": 1,
+      "bytes": 20,
+      "sha256": "4c00d8cdb266775b9ad1a1bd2d02a6ba08270ab192a78a1c50a8d03cb91ea30f"
+    },
+    {
+      "path": "a-lap-2.csv",
+      "car": "A",
+      "lap": 2,
+      "bytes": 20,
+      "sha256": "f8c9064cd1fd50d2644ce53c61db8a46de23c45b9c67517c0a9addda9b4d4777"
+    },
+    {
+      "path": "b-lap-1.csv",
+      "car": "B",
+      "lap": 1,
+      "bytes": 20,
+      "sha256": "d646632ab68b4bd402de51fe5ce80d3dae0a62d52e7f7b8184d02c6dbd5b2d36"
+    }
+  ]
+}
