@@ -1,5 +1,15 @@
-> **Portfolio review — 28 December 2026:** The review verifies byte counts plus SHA-256, then reports missing lap coverage before a debrief deadline. The synthetic drill includes a missing file and a same-size substitution, illustrating why sizes alone are insufficient. Implementation review: [#1](https://github.com/YukiShinobi/f1-20261226-05-race-archive-restore-drill/pull/1). GitHub Actions passed for the reviewed heads at the time of this documentation update. Review changes are not part of the default branch until integrated.
-
 # Race archive restore drill
 
-An offline check for restored race-session files, lap coverage and debrief timing.
+This offline Python tool verifies that a permitted race archive was restored exactly. It never uploads, deletes or repairs files. Fixtures and examples are synthetic.
+
+## Reproduce
+
+Python 3.10+ and the standard library are enough.
+
+    python -m unittest -v
+    python archive_restore.py create ./archive ./archive-manifest.json
+    python archive_restore.py verify ./restored ./archive-manifest.json
+
+The manifest stores only POSIX-relative paths, byte counts and SHA-256 digests. Absolute paths, '..' traversal and symlinks are rejected. Verification distinguishes missing, changed and unexpected files. Manifest creation uses a temporary sibling file and atomic replace, so an interrupted write does not leave a partial manifest.
+
+The synthetic F1 IT workflow is to compare restored timing and debrief files with the pre-archive manifest before reopening a race archive. A valid result means the observed files match the recorded bytes; it does not prove semantic correctness, recoverability or official provenance. Keep real team material private and use only permitted data.
